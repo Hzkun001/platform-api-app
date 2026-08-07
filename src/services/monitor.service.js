@@ -1,4 +1,3 @@
-const axios = require('axios');
 const redis = require('../config/redis');
 const logger = require('../utils/logger');
 
@@ -17,13 +16,16 @@ class MonitorService {
     for (const source of SOURCES) {
       const startTime = Date.now();
       try {
-        const response = await axios.get(source.url, { timeout: 5000 });
+        const controller = new AbortController();
+        const id = setTimeout(() => controller.abort(), 5000);
+        const response = await fetch(source.url, { signal: controller.signal });
+        clearTimeout(id);
         const latencyMs = Date.now() - startTime;
 
         results.push({
           id: source.id,
           name: source.name,
-          status: response.status === 200 ? 'UP' : 'DEGRADED',
+          status: response.ok ? 'UP' : 'DEGRADED',
           statusCode: response.status,
           latencyMs,
           lastChecked: new Date().toISOString(),

@@ -1,5 +1,5 @@
 const crypto = require('crypto');
-const axios = require('axios');
+
 const prisma = require('../config/database');
 const { BadRequestError, NotFoundError } = require('../utils/errors');
 const logger = require('../utils/logger');
@@ -88,15 +88,21 @@ class WebhookService {
         : null;
 
       try {
-        await axios.post(wh.url, eventBody, {
+        const controller = new AbortController();
+        const id = setTimeout(() => controller.abort(), 5000);
+        const res = await fetch(wh.url, {
+          method: 'POST',
+          body: eventBody,
           headers: {
             'Content-Type': 'application/json',
             'X-Gateway-Event': eventType,
             'X-Gateway-Timestamp': timestamp,
             ...(signature ? { 'X-Gateway-Signature': signature } : {}),
           },
-          timeout: 5000,
+          signal: controller.signal
         });
+        clearTimeout(id);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
         logger.info(`✅ Webhook delivered to ${wh.url}`);
       } catch (err) {
         logger.warn(`❌ Webhook delivery failed for ${wh.url}: ${err.message}`);
