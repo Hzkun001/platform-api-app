@@ -9,8 +9,8 @@
   --accent-cyan: #38bdf8;
   --accent-indigo: #818cf8;
   --text-main: #ededed;
-  --text-muted: #888888;
-  --text-subtle: #555555;
+  --text-muted: #94a3b8;
+  --text-subtle: #64748b;
   --success: #10b981;
   --warning: #f59e0b;
   --danger: #ef4444;
@@ -37,6 +37,12 @@ body.full-bleed-bg {
   overflow-x: hidden;
   position: relative;
   -webkit-font-smoothing: antialiased;
+}
+
+/* Accessible Focus States */
+:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
 }
 
 /* Subtle, crisp 1px grid */
@@ -66,9 +72,11 @@ body.full-bleed-bg {
   padding: 0 1.5rem 4rem 1.5rem;
 }
 
-/* Clean Cards */
+/* Clean Cards with Glassmorphism */
 .glass {
-  background: var(--bg-card);
+  background: rgba(17, 19, 26, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
 }
@@ -130,6 +138,10 @@ body.full-bleed-bg {
   transition: all 0.15s ease;
   font-family: inherit;
   font-size: 0.88rem;
+}
+
+.btn:active {
+  transform: scale(0.97);
 }
 
 .btn-primary {
@@ -219,11 +231,11 @@ body.full-bleed-bg {
 }
 
 .hero-headline {
-  font-size: 2.8rem;
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.8px;
-  margin-bottom: 1.25rem;
+  font-size: 2.35rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  margin-bottom: 1rem;
   color: var(--text-main);
 }
 
@@ -235,9 +247,10 @@ body.full-bleed-bg {
 
 .hero-desc {
   color: var(--text-muted);
-  font-size: 1.05rem;
-  margin-bottom: 1.75rem;
-  line-height: 1.6;
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+  font-weight: 400;
 }
 
 .hero-actions {
@@ -725,10 +738,21 @@ body.full-bleed-bg {
   bottom: 0;
   background: rgba(0, 0, 0, 0.85);
   backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   display: flex;
   justify-content: center;
   align-items: center;
   z-index: 1000;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.modal-backdrop.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  display: flex !important;
 }
 
 .modal-card {

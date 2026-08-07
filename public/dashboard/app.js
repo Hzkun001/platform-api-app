@@ -444,8 +444,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.querySelectorAll('.svc-tab').forEach((tab) => {
     tab.addEventListener('click', () => {
-      document.querySelectorAll('.svc-tab').forEach((t) => t.classList.remove('active'));
+      document.querySelectorAll('.svc-tab').forEach((t) => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
       tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
       currentSelectedSvc = tab.dataset.svc;
       updateCodeSnippetDisplay();
     });
@@ -515,8 +519,12 @@ document.addEventListener('DOMContentLoaded', () => {
   // Dashboard Sub-Navigation Tab Switcher
   document.querySelectorAll('.dash-tab').forEach((tab) => {
     tab.addEventListener('click', () => {
-      document.querySelectorAll('.dash-tab').forEach((t) => t.classList.remove('active'));
+      document.querySelectorAll('.dash-tab').forEach((t) => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
       tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
 
       const targetTab = tab.dataset.tab;
       document.querySelectorAll('.dash-tab-content').forEach((content) => {

@@ -29,76 +29,52 @@
         <a href="#hero-section" class="nav-item active">Beranda</a>
         <a href="#comparison" class="nav-item">Perbandingan</a>
         <a href="#pricing" class="nav-item">Harga</a>
-        <a href="/api-docs" target="_blank" class="nav-item">OpenAPI Spec</a>
+        <a href="/api-docs" target="_blank" class="nav-item">API Specs</a>
       </div>
       <div class="nav-auth" id="nav-auth">
         <button class="btn btn-outline" id="btn-login-nav">Masuk</button>
-        <button class="btn btn-primary glow-btn" id="btn-register-nav">Daftar Gratis</button>
+        <button class="btn btn-primary" id="btn-register-nav">Daftar Gratis</button>
       </div>
     </nav>
 
     <!-- FULL BLEED ASYMMETRIC SPLIT SCREEN HERO -->
     <section id="hero-section" class="hero-split-container">
       
-      <!-- LEFT ASYMMETRIC COLUMN (58% width) -->
+      <!-- LEFT ASYMMETRIC COLUMN (56% width) -->
       <div class="hero-left-col">
         <div class="hero-badge">
           <span class="badge-pulse"></span>
-          <span>⚡ Platform Aggregator API #1 Indonesia</span>
+          <span>API Gateway for Indonesia</span>
         </div>
 
         <h1 class="hero-headline">
-          Akses BMKG, Jadwal Sholat, Anime & Kurs dalam <span class="gradient-text">1 API Key</span>
+          Satu API Key untuk Seluruh <span class="gradient-text">Data Publik</span>
         </h1>
 
         <p class="hero-desc">
-          Tinggalkan integrasi manual yang lambat & berantakan. Dapatkan data cuaca, gempa, sholat, anime, film, dan kurs yang sudah <strong>dibersihkan, di-cache sub-10ms, dan berstandar ISO JSON</strong>.
+          Integrasi terpadu untuk data BMKG, Jadwal Sholat, Anime, Film, dan Kurs Mata Uang. Di-cache sub-10ms dengan format JSON yang konsisten.
         </p>
 
         <div class="hero-actions">
-          <button class="btn btn-primary btn-lg glow-btn" id="hero-get-started">🚀 Mulai Gratis — 1.000 Request</button>
-          <a href="/api-docs" target="_blank" class="btn btn-secondary btn-lg">📖 OpenAPI Specs</a>
+          <button class="btn btn-primary btn-lg" id="hero-get-started">Mulai Gratis</button>
+          <a href="/api-docs" target="_blank" class="btn btn-secondary btn-lg">Dokumentasi API</a>
         </div>
 
         <!-- Metric Badges Row -->
         <div class="metrics-row glass">
           <div class="metric-block">
             <span class="m-val text-success">99.9%</span>
-            <span class="m-lbl">Uptime Guarantee</span>
+            <span class="m-lbl">Uptime</span>
           </div>
           <div class="m-divider"></div>
           <div class="metric-block">
             <span class="m-val text-primary">&lt; 10ms</span>
-            <span class="m-lbl">Redis Cache Latency</span>
+            <span class="m-lbl">Cache Latency</span>
           </div>
           <div class="m-divider"></div>
           <div class="metric-block">
-            <span class="m-val text-accent">6-in-1</span>
-            <span class="m-lbl">API Services</span>
-          </div>
-        </div>
-
-        <!-- Asymmetric Features Cards Grid -->
-        <div class="asymmetric-features-grid">
-          <div class="feat-box glass">
-            <div class="feat-icon">⚡</div>
-            <h4>Sub-10ms Redis Caching</h4>
-            <p>Data di-cache di memory Redis. Aplikasi kamu tetap cepat bahkan saat server BMKG sedang padat/down.</p>
-          </div>
-          <div class="feat-box glass">
-            <div class="feat-icon">🧹</div>
-            <h4>Data Bersih & Standardized</h4>
-            <p>Format mentah BMKG yang rumit otomatis distandarkan menjadi JSON rapi yang siap di-render di UI.</p>
-          </div>
-          <div class="feat-box glass">
-            <div class="feat-icon">🔑</div>
-            <h4>Single Key & Billing</h4>
-            <p>Cukup 1 API Key dan 1 dashboard tagihan untuk mengakses 6 service API sekaligus.</p>
-          </div>
-          <div class="feat-box glass">
-            <div class="feat-icon">🇮🇩</div>
-            <h4>Dokumentasi Bahasa Indonesia</h4>
-            <p>Lengkap dengan contoh kode cURL, SDK Node.js, Python, dan OpenAPI Specs interaktif.</p>
+            <span class="m-val text-accent">6 API</span>
+            <span class="m-lbl">Services</span>
           </div>
         </div>
       </div>
@@ -118,23 +94,23 @@
           </div>
 
           <!-- Service Selector Pills -->
-          <div class="ide-svc-selector">
-            <button class="svc-tab active" data-svc="weather">⛅ BMKG Weather</button>
-            <button class="svc-tab" data-svc="earthquake">🌋 BMKG Gempa</button>
-            <button class="svc-tab" data-svc="prayer">🕌 Jadwal Sholat</button>
-            <button class="svc-tab" data-svc="anime">🎌 Anime MAL</button>
-            <button class="svc-tab" data-svc="movie">🎬 Film TMDB</button>
-            <button class="svc-tab" data-svc="currency">💵 Kurs Exchange</button>
+          <div class="ide-svc-selector" role="tablist" aria-label="Layanan API">
+            <button class="svc-tab active" data-svc="weather" role="tab" aria-selected="true">Weather</button>
+            <button class="svc-tab" data-svc="earthquake" role="tab" aria-selected="false">Gempa</button>
+            <button class="svc-tab" data-svc="prayer" role="tab" aria-selected="false">Sholat</button>
+            <button class="svc-tab" data-svc="anime" role="tab" aria-selected="false">Anime</button>
+            <button class="svc-tab" data-svc="movie" role="tab" aria-selected="false">Film</button>
+            <button class="svc-tab" data-svc="currency" role="tab" aria-selected="false">Kurs</button>
           </div>
 
           <!-- Language Selector Bar -->
           <div class="ide-lang-bar">
             <div class="lang-buttons">
               <button class="lang-tab active" data-lang="curl">cURL</button>
-              <button class="lang-tab" data-lang="js">Node.js (SDK)</button>
+              <button class="lang-tab" data-lang="js">Node.js</button>
               <button class="lang-tab" data-lang="python">Python</button>
             </div>
-            <button class="btn btn-secondary btn-sm" id="btn-copy-code">📋 Copy Code</button>
+            <button class="btn btn-secondary btn-sm" id="btn-copy-code">Copy Code</button>
           </div>
 
           <!-- Code Snippet Box -->
@@ -263,11 +239,11 @@
       </header>
 
       <!-- Dashboard Sub-Navigation Tabs -->
-      <div class="dash-subnav-bar glass mb-6">
-        <button class="dash-tab active" data-tab="overview">📊 Overview & Analitik</button>
-        <button class="dash-tab" data-tab="keys">🔑 Kelola API Keys</button>
-        <button class="dash-tab" data-tab="catalog">📖 Katalog API & Live Tester</button>
-        <button class="dash-tab" data-tab="pricing">💳 Paket & Upgrade</button>
+      <div class="dash-subnav-bar glass mb-6" role="tablist" aria-label="Dashboard Navigasi">
+        <button class="dash-tab active" data-tab="overview" role="tab" aria-selected="true">📊 Overview & Analitik</button>
+        <button class="dash-tab" data-tab="keys" role="tab" aria-selected="false">🔑 Kelola API Keys</button>
+        <button class="dash-tab" data-tab="catalog" role="tab" aria-selected="false">📖 Katalog API & Live Tester</button>
+        <button class="dash-tab" data-tab="pricing" role="tab" aria-selected="false">💳 Paket & Upgrade</button>
       </div>
 
       <!-- TAB 1: OVERVIEW & ANALYTICS -->
@@ -478,7 +454,7 @@
     </main>
 
     <!-- AUTH MODAL -->
-    <div class="modal-backdrop hidden" id="auth-modal">
+    <div class="modal-backdrop hidden" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="modal-card glass">
         <button class="modal-close" id="modal-close-btn">&times;</button>
         <div id="auth-form-container">
@@ -496,7 +472,7 @@
               <label for="input-password">Password</label>
               <input type="password" id="input-password" placeholder="••••••••" required>
             </div>
-            <div class="error-msg hidden" id="auth-error-msg"></div>
+            <div class="error-msg hidden" id="auth-error-msg" role="alert" aria-live="polite"></div>
             <button type="submit" class="btn btn-primary w-100 py-3 glow-btn" id="auth-submit-btn">Masuk</button>
           </form>
           <p class="auth-toggle-text text-center mt-4">
@@ -508,16 +484,16 @@
     </div>
 
     <!-- KEY MODAL -->
-    <div class="modal-backdrop hidden" id="key-modal">
+    <div class="modal-backdrop hidden" id="key-modal" role="dialog" aria-modal="true" aria-labelledby="key-modal-title">
       <div class="modal-card glass">
-        <button class="modal-close" id="key-modal-close-btn">&times;</button>
-        <h3>🎉 API Key Baru Berhasil Dibuat</h3>
+        <button class="modal-close" id="key-modal-close-btn" aria-label="Tutup modal">&times;</button>
+        <h3 id="key-modal-title">🎉 API Key Baru Berhasil Dibuat</h3>
         <p class="text-warning mt-2 mb-4">Simpan API Key ini sekarang! Demi keamanan, key ini <strong>hanya ditampilkan 1x ini saja</strong>.</p>
         <div class="key-display-box">
           <code id="new-api-key-value">apigw_live_xxxxxxxxxxxx</code>
-          <button class="btn btn-secondary btn-sm" id="btn-copy-key">Copy</button>
+          <button class="btn btn-secondary btn-sm" id="btn-copy-key">Copy Key</button>
         </div>
-        <button class="btn btn-primary w-100 mt-6 glow-btn" id="btn-close-key-modal">Saya Sudah Menyimpan Key Ini</button>
+        <button class="btn btn-primary w-100 mt-6 glow-btn" id="btn-close-key-modal">Saya Sudah Simpan & Tutup</button>
       </div>
     </div>
 
