@@ -25,7 +25,7 @@ function cacheMiddleware(defaultTTL = 300) {
     res.locals.cacheKey = cacheKey;
 
     try {
-      const cachedResponse = await redis.get(cacheKey);
+      const cachedResponse = await redis.safeCall('get', cacheKey);
 
       if (cachedResponse) {
         res.locals.cached = true;
@@ -51,7 +51,7 @@ function cacheMiddleware(defaultTTL = 300) {
       res.json = (body) => {
         if (res.statusCode >= 200 && res.statusCode < 300 && body && body.success) {
           const ttl = res.locals.cacheTTL || defaultTTL;
-          redis.set(cacheKey, JSON.stringify(body), 'EX', ttl).catch((err) => {
+          redis.safeCall('set', cacheKey, JSON.stringify(body), 'EX', ttl).catch((err) => {
             logger.warn(`Failed to set Redis cache: ${err.message}`);
           });
         }

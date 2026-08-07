@@ -11,13 +11,18 @@ async function rateLimiter(req, res, next) {
     const limit = req.plan ? req.plan.rateLimitPerMinute : 10; // Default 10/min for unauthenticated
     const windowSeconds = 60;
 
-    const current = await redis.incr(key);
+    const current = await redis.safeCall('incr', key);
 
-    if (current === 1) {
-      await redis.expire(key, windowSeconds);
+    if (!current) {
+      // Redis unavailable, fallback to pass-through
+      return next();
     }
 
-    const ttl = await redis.ttl(key);
+    if (current === 1) {
+      await redis.safeCall('expire', key, windowSeconds);
+    }
+
+    const ttl = (await redis.safeCall('ttl', key)) || windowSeconds;
 
     res.set('X-RateLimit-Limit', limit);
     res.set('X-RateLimit-Remaining', Math.max(0, limit - current));

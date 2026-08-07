@@ -6,14 +6,14 @@ const redis = new Redis({
   port: config.redis.port,
   password: config.redis.password,
   lazyConnect: true,
-  enableOfflineQueue: true,
-  connectTimeout: 5000,
+  enableOfflineQueue: false,
+  connectTimeout: 3000,
   maxRetriesPerRequest: 1,
   retryStrategy(times) {
-    if (times > 3) {
+    if (times > 2) {
       return null;
     }
-    return 200;
+    return 100;
   },
 });
 
@@ -22,7 +22,26 @@ redis.on('connect', () => {
 });
 
 redis.on('error', (err) => {
-  console.warn('⚠️ Redis error:', err.message);
+  console.warn('⚠️ Redis notice:', err.message);
 });
+
+/**
+ * Safely execute Redis command.
+ * If Redis is unavailable or connection closed, return fallback without throwing 500 error.
+ */
+redis.safeCall = async (fnName, ...args) => {
+  try {
+    if (['wait', 'close', 'end'].includes(redis.status)) {
+      await redis.connect().catch(() => {});
+    }
+    if (redis.status !== 'ready') {
+      return null;
+    }
+    return await redis[fnName](...args);
+  } catch (err) {
+    console.warn(`⚠️ Redis safeCall (${fnName}) bypassed: ${err.message}`);
+    return null;
+  }
+};
 
 module.exports = redis;

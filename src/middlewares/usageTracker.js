@@ -17,7 +17,7 @@ async function usageTracker(req, res, next) {
 
   try {
     // Check current month request count
-    const usageCountStr = await redis.get(counterKey);
+    const usageCountStr = await redis.safeCall('get', counterKey);
     const currentUsage = usageCountStr ? parseInt(usageCountStr, 10) : 0;
 
     if (currentUsage >= req.plan.monthlyLimit) {
@@ -30,7 +30,7 @@ async function usageTracker(req, res, next) {
     res.on('finish', () => {
       if (res.statusCode < 400) {
         // Increment redis month counter
-        redis.incr(counterKey).catch((e) => logger.error(`Redis incr error: ${e.message}`));
+        redis.safeCall('incr', counterKey).catch((e) => logger.error(`Redis incr error: ${e.message}`));
 
         // Log specific request to DB asynchronously
         const responseTimeMs = res.locals.startTime ? Date.now() - res.locals.startTime : 0;
