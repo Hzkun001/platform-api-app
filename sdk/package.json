@@ -1,0 +1,22 @@
+{
+  "name": "@apigateway/sdk",
+  "version": "1.0.0",
+  "description": "Official Node.js & Browser Client SDK for Platform API Gateway",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "api-gateway",
+    "bmkg",
+    "weather",
+    "prayer-times",
+    "earthquake",
+    "anime",
+    "movies",
+    "currency",
+    "sdk"
+  ],
+  "author": "Platform API Gateway",
+  "license": "MIT"
+}

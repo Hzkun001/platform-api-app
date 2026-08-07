@@ -1,0 +1,146 @@
+// Prisma Schema for API Marketplace Gateway Platform
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum PlanSlug {
+  FREE
+  STARTER
+  PRO
+  ENTERPRISE
+}
+
+enum TransactionStatus {
+  PENDING
+  SETTLED
+  EXPIRED
+  FAILED
+}
+
+model User {
+  id           String         @id @default(uuid())
+  email        String         @unique
+  passwordHash String         @map("password_hash")
+  name         String
+  role         Role           @default(USER)
+  planId       String         @map("plan_id")
+  createdAt    DateTime       @default(now()) @map("created_at")
+  updatedAt    DateTime       @updatedAt @map("updated_at")
+
+  plan         Plan           @relation(fields: [planId], references: [id])
+  apiKeys      ApiKey[]
+  usageSummaries UsageSummary[]
+  transactions Transaction[]
+  webhooks     Webhook[]
+
+  @@map("users")
+}
+
+model Webhook {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  url       String
+  secret    String?
+  events    String[]
+  isActive  Boolean  @default(true) @map("is_active")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("webhooks")
+}
+
+model Transaction {
+  id            String            @id @default(uuid())
+  userId        String            @map("user_id")
+  planId        String            @map("plan_id")
+  amount        Int
+  status        TransactionStatus @default(PENDING)
+  snapToken     String?           @map("snap_token")
+  paymentMethod String?           @map("payment_method")
+  createdAt     DateTime          @default(now()) @map("created_at")
+  updatedAt     DateTime          @updatedAt @map("updated_at")
+
+  user          User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  plan          Plan              @relation(fields: [planId], references: [id])
+
+  @@map("transactions")
+}
+
+model Plan {
+  id                 String   @id @default(uuid())
+  name               String
+  slug               PlanSlug @unique
+  price              Int      @default(0) // in IDR
+  rateLimitPerMinute Int      @map("rate_limit_per_minute")
+  monthlyLimit       Int      @map("monthly_limit")
+  allowedServices    String[] @map("allowed_services")
+  features           String[]
+  createdAt          DateTime @default(now()) @map("created_at")
+
+  users              User[]
+  transactions       Transaction[]
+
+  @@map("plans")
+}
+
+model ApiKey {
+  id         String     @id @default(uuid())
+  keyHash    String     @unique @map("key_hash")
+  keyPrefix  String     @map("key_prefix") // e.g. apigw_live_a1b2
+  name       String     @default("Default Key")
+  userId     String     @map("user_id")
+  isActive   Boolean    @default(true) @map("is_active")
+  expiresAt  DateTime?  @map("expires_at")
+  lastUsedAt DateTime?  @map("last_used_at")
+  createdAt  DateTime   @default(now()) @map("created_at")
+
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  usageLogs  UsageLog[]
+
+  @@map("api_keys")
+}
+
+model UsageLog {
+  id             String   @id @default(uuid())
+  apiKeyId       String   @map("api_key_id")
+  endpoint       String
+  method         String
+  statusCode     Int      @map("status_code")
+  responseTimeMs Int      @map("response_time_ms")
+  cached         Boolean  @default(false)
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  apiKey         ApiKey   @relation(fields: [apiKeyId], references: [id], onDelete: Cascade)
+
+  @@index([apiKeyId, createdAt])
+  @@map("usage_logs")
+}
+
+model UsageSummary {
+  id                  String   @id @default(uuid())
+  userId              String   @map("user_id")
+  period              String   // YYYY-MM
+  totalRequests       Int      @default(0) @map("total_requests")
+  totalCached         Int      @default(0) @map("total_cached")
+  perServiceBreakdown Json     @default("{}") @map("per_service_breakdown")
+  createdAt           DateTime @default(now()) @map("created_at")
+  updatedAt           DateTime @updatedAt @map("updated_at")
+
+  user                User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, period])
+  @@map("usage_summaries")
+}

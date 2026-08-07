@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APIGateway.id — Modern API Aggregation & Marketplace Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme full-bleed-bg">
+
+  <!-- Ambient Glow Background Spotlights -->
+  <div class="glow-spotlight spot-top-left"></div>
+  <div class="glow-spotlight spot-bottom-right"></div>
+  <div class="grid-overlay"></div>
+
+  <div id="app" class="app-container">
+    
+    <!-- Navbar -->
+    <nav class="navbar glass">
+      <div class="nav-brand">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">APIGateway<span class="highlight">.id</span></span>
+      </div>
+      <div class="nav-links">
+        <a href="#hero-section" class="nav-item active">Beranda</a>
+        <a href="#comparison" class="nav-item">Perbandingan</a>
+        <a href="#pricing" class="nav-item">Harga</a>
+        <a href="/api-docs" target="_blank" class="nav-item">OpenAPI Spec</a>
+      </div>
+      <div class="nav-auth" id="nav-auth">
+        <button class="btn btn-outline" id="btn-login-nav">Masuk</button>
+        <button class="btn btn-primary glow-btn" id="btn-register-nav">Daftar Gratis</button>
+      </div>
+    </nav>
+
+    <!-- FULL BLEED ASYMMETRIC SPLIT SCREEN HERO -->
+    <section id="hero-section" class="hero-split-container">
+      
+      <!-- LEFT ASYMMETRIC COLUMN (58% width) -->
+      <div class="hero-left-col">
+        <div class="hero-badge">
+          <span class="badge-pulse"></span>
+          <span>⚡ Platform Aggregator API #1 Indonesia</span>
+        </div>
+
+        <h1 class="hero-headline">
+          Akses BMKG, Jadwal Sholat, Anime & Kurs dalam <span class="gradient-text">1 API Key</span>
+        </h1>
+
+        <p class="hero-desc">
+          Tinggalkan integrasi manual yang lambat & berantakan. Dapatkan data cuaca, gempa, sholat, anime, film, dan kurs yang sudah <strong>dibersihkan, di-cache sub-10ms, dan berstandar ISO JSON</strong>.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg glow-btn" id="hero-get-started">🚀 Mulai Gratis — 1.000 Request</button>
+          <a href="/api-docs" target="_blank" class="btn btn-secondary btn-lg">📖 OpenAPI Specs</a>
+        </div>
+
+        <!-- Metric Badges Row -->
+        <div class="metrics-row glass">
+          <div class="metric-block">
+            <span class="m-val text-success">99.9%</span>
+            <span class="m-lbl">Uptime Guarantee</span>
+          </div>
+          <div class="m-divider"></div>
+          <div class="metric-block">
+            <span class="m-val text-primary">&lt; 10ms</span>
+            <span class="m-lbl">Redis Cache Latency</span>
+          </div>
+          <div class="m-divider"></div>
+          <div class="metric-block">
+            <span class="m-val text-accent">6-in-1</span>
+            <span class="m-lbl">API Services</span>
+          </div>
+        </div>
+
+        <!-- Asymmetric Features Cards Grid -->
+        <div class="asymmetric-features-grid">
+          <div class="feat-box glass">
+            <div class="feat-icon">⚡</div>
+            <h4>Sub-10ms Redis Caching</h4>
+            <p>Data di-cache di memory Redis. Aplikasi kamu tetap cepat bahkan saat server BMKG sedang padat/down.</p>
+          </div>
+          <div class="feat-box glass">
+            <div class="feat-icon">🧹</div>
+            <h4>Data Bersih & Standardized</h4>
+            <p>Format mentah BMKG yang rumit otomatis distandarkan menjadi JSON rapi yang siap di-render di UI.</p>
+          </div>
+          <div class="feat-box glass">
+            <div class="feat-icon">🔑</div>
+            <h4>Single Key & Billing</h4>
+            <p>Cukup 1 API Key dan 1 dashboard tagihan untuk mengakses 6 service API sekaligus.</p>
+          </div>
+          <div class="feat-box glass">
+            <div class="feat-icon">🇮🇩</div>
+            <h4>Dokumentasi Bahasa Indonesia</h4>
+            <p>Lengkap dengan contoh kode cURL, SDK Node.js, Python, dan OpenAPI Specs interaktif.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT ASYMMETRIC COLUMN (42% width): LIVE INTERACTIVE IDE & PLAYGROUND -->
+      <div class="hero-right-col">
+        <div class="ide-container glass sticky-ide">
+          
+          <!-- IDE Header Bar -->
+          <div class="ide-header">
+            <div class="ide-controls">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <span class="ide-title">Live API Playground & Code Generator</span>
+          </div>
+
+          <!-- Service Selector Pills -->
+          <div class="ide-svc-selector">
+            <button class="svc-tab active" data-svc="weather">⛅ BMKG Weather</button>
+            <button class="svc-tab" data-svc="earthquake">🌋 BMKG Gempa</button>
+            <button class="svc-tab" data-svc="prayer">🕌 Jadwal Sholat</button>
+            <button class="svc-tab" data-svc="anime">🎌 Anime MAL</button>
+            <button class="svc-tab" data-svc="movie">🎬 Film TMDB</button>
+            <button class="svc-tab" data-svc="currency">💵 Kurs Exchange</button>
+          </div>
+
+          <!-- Language Selector Bar -->
+          <div class="ide-lang-bar">
+            <div class="lang-buttons">
+              <button class="lang-tab active" data-lang="curl">cURL</button>
+              <button class="lang-tab" data-lang="js">Node.js (SDK)</button>
+              <button class="lang-tab" data-lang="python">Python</button>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="btn-copy-code">📋 Copy Code</button>
+          </div>
+
+          <!-- Code Snippet Box -->
+          <div class="ide-code-box">
+            <pre class="code-area"><code class="code-snippet-target">// Loading code snippet...</code></pre>
+          </div>
+
+          <!-- Direct Test Button -->
+          <div class="ide-action-bar">
+            <button class="btn btn-primary w-100 glow-btn" id="btn-run-live-test">⚡ Execute Live Request</button>
+          </div>
+
+          <!-- Output Response Terminal -->
+          <div class="ide-output-box">
+            <div class="output-header">
+              <span>RESPONSE OUTPUT (200 OK)</span>
+              <span class="latency-badge text-success" id="test-latency-badge">Latency: 8ms (Redis Cache)</span>
+            </div>
+            <pre class="output-area" id="console-output">// Klik "Execute Live Request" di atas untuk mencoba respon server...</pre>
+          </div>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- BEFORE VS AFTER COMPARISON SECTION -->
+    <section id="comparison" class="comparison-section glass full-bleed-card mt-8 mb-8">
+      <div class="comparison-title text-center">
+        <h2>⚡ Perbandingan: Kenapa Harus Menggunakan APIGateway.id?</h2>
+        <p class="text-muted">Bandingkan perbedaan performa dan kemudahan antara integrasi langsung vs lewat Gateway kami.</p>
+      </div>
+
+      <div class="asymmetric-comparison-grid mt-6">
+        <!-- Direct Source -->
+        <div class="comp-box direct-source">
+          <div class="comp-tag tag-danger">❌ Menembak API Sumber Langsung</div>
+          <ul class="comp-list">
+            <li>❌ Response time lambat (800ms – 2.000ms)</li>
+            <li>❌ Data mentah bersarang & rumit diparse</li>
+            <li>❌ Sering timeout/down saat BMKG mengalami beban puncak</li>
+            <li>❌ Harus mengelola 6 akun & 6 API Key terpisah</li>
+          </ul>
+          <div class="code-compare bad">
+            <code>// Raw BMKG Response (Rumit)
+{ "lokasi": { "adm4": "31.71" }, "data": [{ "cuaca": [{ "t": 30, "hu": 75 }] }] }</code>
+          </div>
+        </div>
+
+        <!-- APIGateway.id -->
+        <div class="comp-box our-gateway">
+          <div class="comp-tag tag-success">✅ Memakai APIGateway.id</div>
+          <ul class="comp-list">
+            <li>✅ Response super instan <strong>&lt; 10ms</strong> (Redis Cache)</li>
+            <li>✅ JSON bersih, terstandardisasi & siap pakai di UI</li>
+            <li>✅ Proteksi Fallback Cerdas (Anti-Down)</li>
+            <li>✅ 1 API Key & 1 Billing untuk semua 6 service</li>
+          </ul>
+          <div class="code-compare good">
+            <code>// APIGateway.id Response (Bersih & Cepat)
+{ "success": true, "data": { "temperature_c": 30, "humidity": 75 }, "meta": { "cached": true, "latency_ms": 8 } }</code>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING SECTION -->
+    <section id="pricing" class="pricing-section full-bleed-card mb-8">
+      <div class="text-center mb-6">
+        <h2>Pilihan Paket Langganan</h2>
+        <p class="text-muted">Upgrade kapan saja sesuai kebutuhan request aplikasi kamu.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="pricing-card glass">
+          <h3>Free</h3>
+          <div class="price">Rp 0<span>/bulan</span></div>
+          <ul class="pricing-features">
+            <li>✓ 1.000 Request / bulan</li>
+            <li>✓ Rate limit 10 req / menit</li>
+            <li>✓ Akses BMKG & Jadwal Sholat</li>
+            <li>✓ Community Support</li>
+          </ul>
+          <button class="btn btn-outline w-100 current-plan-btn" disabled>Plan Saat Ini</button>
+        </div>
+
+        <div class="pricing-card glass featured">
+          <div class="popular-badge">Paling Populer</div>
+          <h3>Starter</h3>
+          <div class="price">Rp 49.000<span>/bulan</span></div>
+          <ul class="pricing-features">
+            <li>✓ 50.000 Request / bulan</li>
+            <li>✓ Rate limit 60 req / menit</li>
+            <li>✓ Akses SEMUA 6 Service API</li>
+            <li>✓ Sub-10ms Redis Caching</li>
+            <li>✓ Email Support</li>
+          </ul>
+          <button class="btn btn-primary w-100 glow-btn">Upgrade ke Starter</button>
+        </div>
+
+        <div class="pricing-card glass">
+          <h3>Pro</h3>
+          <div class="price">Rp 149.000<span>/bulan</span></div>
+          <ul class="pricing-features">
+            <li>✓ 500.000 Request / bulan</li>
+            <li>✓ Rate limit 300 req / menit</li>
+            <li>✓ Akses SEMUA Service API</li>
+            <li>✓ Real-Time Webhook Alert Gempa</li>
+            <li>✓ Priority Support 24/7</li>
+          </ul>
+          <button class="btn btn-outline w-100">Upgrade ke Pro</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOGGED IN DASHBOARD VIEW -->
+    <main id="dashboard-view" class="dashboard-view hidden">
+      <header class="dash-header">
+        <div>
+          <h2>Selamat datang, <span id="user-name-display">Developer</span> 👋</h2>
+          <p class="text-muted">Kelola API Key, pantau penggunaan kuota, dan akses semua service.</p>
+        </div>
+        <div class="plan-badge-container">
+          <span class="plan-badge" id="current-plan-badge">FREE PLAN</span>
+        </div>
+      </header>
+
+      <!-- Stats Grid -->
+      <section class="stats-grid">
+        <div class="stat-card glass">
+          <div class="stat-icon">📊</div>
+          <div class="stat-info">
+            <span class="stat-label">Penggunaan Bulan Ini</span>
+            <h3 class="stat-value" id="stat-usage-count">0 / 1.000</h3>
+            <div class="progress-bar">
+              <div class="progress-fill" id="usage-progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-card glass">
+          <div class="stat-icon">🔑</div>
+          <div class="stat-info">
+            <span class="stat-label">API Keys Aktif</span>
+            <h3 class="stat-value" id="stat-keys-count">1 Key</h3>
+            <span class="stat-sub text-success">Status: Normal</span>
+          </div>
+        </div>
+
+        <div class="stat-card glass">
+          <div class="stat-icon">⚡</div>
+          <div class="stat-info">
+            <span class="stat-label">Rate Limit</span>
+            <h3 class="stat-value" id="stat-rate-limit">10 req/menit</h3>
+            <span class="stat-sub">Sesuai Plan Tier</span>
+          </div>
+        </div>
+
+        <div class="stat-card glass">
+          <div class="stat-icon">🛡️</div>
+          <div class="stat-info">
+            <span class="stat-label">Status Gateway</span>
+            <h3 class="stat-value text-success">100% Operational</h3>
+            <span class="stat-sub">Redis Cache: Active</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Analytics Charts Section -->
+      <section class="section-card glass mt-6">
+        <div class="section-header">
+          <h3>📈 Real-Time Usage & Latency Analytics</h3>
+          <span class="badge">7 Hari Terakhir</span>
+        </div>
+        <div style="position: relative; height: 260px; width: 100%;">
+          <canvas id="usageChart"></canvas>
+        </div>
+      </section>
+
+      <!-- API Keys Section -->
+      <section class="section-card glass mt-6">
+        <div class="section-header">
+          <h3>🔑 Kelola API Keys</h3>
+          <button class="btn btn-primary glow-btn" id="btn-create-key">+ Buat Key Baru</button>
+        </div>
+
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Nama Key</th>
+                <th>API Key Prefix</th>
+                <th>Status</th>
+                <th>Terakhir Digunakan</th>
+                <th>Dibuat Pada</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="api-keys-table-body">
+              <tr>
+                <td colspan="6" class="text-center py-4">Memuat API Keys...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Services & Code Generator Playground (Dashboard View) -->
+      <section id="dash-api-catalog" class="section-card glass mt-6">
+        <div class="section-header">
+          <div>
+            <h3>📖 Layanan Endpoint API & Panduan Integrasi Kode</h3>
+            <p class="text-muted">Pilih service di bawah untuk melihat contoh pemanggilan kode (cURL, JavaScript SDK, Python) dengan API Key kamu:</p>
+          </div>
+          <a href="/api-docs" target="_blank" class="btn btn-outline btn-sm">📖 Buka Full OpenAPI Specs</a>
+        </div>
+
+        <div class="catalog-container mt-4">
+          <div class="service-selector-tabs">
+            <button class="svc-tab active" data-svc="weather">⛅ Weather BMKG</button>
+            <button class="svc-tab" data-svc="earthquake">🌋 Gempa BMKG</button>
+            <button class="svc-tab" data-svc="prayer">🕌 Jadwal Sholat</button>
+            <button class="svc-tab" data-svc="anime">🎌 Anime MAL</button>
+            <button class="svc-tab" data-svc="movie">🎬 Film TMDB</button>
+            <button class="svc-tab" data-svc="currency">💵 Kurs Exchange</button>
+          </div>
+
+          <div class="code-guide-box mt-4">
+            <div class="lang-tabs">
+              <button class="lang-tab active" data-lang="curl">cURL</button>
+              <button class="lang-tab" data-lang="js">JavaScript (SDK)</button>
+              <button class="lang-tab" data-lang="python">Python</button>
+              <button class="btn btn-secondary btn-sm" id="btn-copy-code" style="margin-left: auto;">📋 Copy Code</button>
+            </div>
+            <pre class="code-snippet-body"><code class="code-snippet-target">// Pilih service & bahasa di atas...</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Direct API Live Tester Terminal -->
+      <section class="section-card glass mt-6 mb-6">
+        <h3>⚡ Direct Service Tester (Uji Coba Endpoint Live)</h3>
+        <p class="text-muted mb-4">Uji coba langsung pemanggilan endpoint API dengan API Key kamu:</p>
+        
+        <div class="service-selector-tabs">
+          <button class="test-btn btn btn-secondary btn-sm" data-endpoint="/api/v1/weather/forecast">⛅ BMKG Weather</button>
+          <button class="test-btn btn btn-secondary btn-sm" data-endpoint="/api/v1/earthquake/latest">🌋 BMKG Gempa</button>
+          <button class="test-btn btn btn-secondary btn-sm" data-endpoint="/api/v1/prayer/times">🕌 Jadwal Sholat</button>
+          <button class="test-btn btn btn-secondary btn-sm" data-endpoint="/api/v1/anime/top">🎌 Top Anime</button>
+          <button class="test-btn btn btn-secondary btn-sm" data-endpoint="/api/v1/movies/popular">🎬 Popular Movies</button>
+          <button class="test-btn btn btn-secondary btn-sm" data-endpoint="/api/v1/currency/rates">💵 Kurs IDR</button>
+        </div>
+
+        <div class="console-box mt-4" style="background: #05060a; border-radius: 8px; border: 1px solid var(--border-color); overflow: hidden;">
+          <div class="console-header" style="background: #090b12; padding: 0.5rem 1rem; display: flex; align-items: center; justify-content: space-between;">
+            <div style="display: flex; gap: 6px; align-items: center;">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+              <span class="console-title" style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); margin-left: 0.5rem;">JSON Response Terminal</span>
+            </div>
+            <span class="latency-badge text-success" id="dash-test-latency-badge" style="font-family: var(--font-mono); font-size: 0.75rem;">Status: Ready</span>
+          </div>
+          <pre class="console-body" id="dash-console-output" style="padding: 1rem; font-family: var(--font-mono); font-size: 0.8rem; color: #34d399; max-height: 240px; overflow-y: auto;">// Klik salah satu tombol di atas untuk menguji respon API secara live...</pre>
+        </div>
+      </section>
+    </main>
+
+    <!-- AUTH MODAL -->
+    <div class="modal-backdrop hidden" id="auth-modal">
+      <div class="modal-card glass">
+        <button class="modal-close" id="modal-close-btn">&times;</button>
+        <div id="auth-form-container">
+          <h3 id="modal-title">Masuk ke Dashboard</h3>
+          <form id="auth-form">
+            <div class="form-group" id="name-group">
+              <label for="input-name">Nama Lengkap</label>
+              <input type="text" id="input-name" placeholder="John Doe">
+            </div>
+            <div class="form-group">
+              <label for="input-email">Alamat Email</label>
+              <input type="email" id="input-email" placeholder="dev@example.com" required>
+            </div>
+            <div class="form-group">
+              <label for="input-password">Password</label>
+              <input type="password" id="input-password" placeholder="••••••••" required>
+            </div>
+            <div class="error-msg hidden" id="auth-error-msg"></div>
+            <button type="submit" class="btn btn-primary w-100 py-3 glow-btn" id="auth-submit-btn">Masuk</button>
+          </form>
+          <p class="auth-toggle-text text-center mt-4">
+            <span id="auth-toggle-prompt">Belum punya akun?</span>
+            <a href="#" id="auth-toggle-link" class="text-primary font-bold">Daftar sekarang</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- KEY MODAL -->
+    <div class="modal-backdrop hidden" id="key-modal">
+      <div class="modal-card glass">
+        <button class="modal-close" id="key-modal-close-btn">&times;</button>
+        <h3>🎉 API Key Baru Berhasil Dibuat</h3>
+        <p class="text-warning mt-2 mb-4">Simpan API Key ini sekarang! Demi keamanan, key ini <strong>hanya ditampilkan 1x ini saja</strong>.</p>
+        <div class="key-display-box">
+          <code id="new-api-key-value">apigw_live_xxxxxxxxxxxx</code>
+          <button class="btn btn-secondary btn-sm" id="btn-copy-key">Copy</button>
+        </div>
+        <button class="btn btn-primary w-100 mt-6 glow-btn" id="btn-close-key-modal">Saya Sudah Menyimpan Key Ini</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
