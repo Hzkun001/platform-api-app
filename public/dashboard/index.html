@@ -262,137 +262,211 @@
         </div>
       </header>
 
-      <!-- Stats Grid -->
-      <section class="stats-grid">
-        <div class="stat-card glass">
-          <div class="stat-icon">📊</div>
-          <div class="stat-info">
-            <span class="stat-label">Penggunaan Bulan Ini</span>
-            <h3 class="stat-value" id="stat-usage-count">0 / 1.000</h3>
-            <div class="progress-bar">
-              <div class="progress-fill" id="usage-progress-fill" style="width: 0%"></div>
+      <!-- Dashboard Sub-Navigation Tabs -->
+      <div class="dash-subnav-bar glass mb-6">
+        <button class="dash-tab active" data-tab="overview">📊 Overview & Analitik</button>
+        <button class="dash-tab" data-tab="keys">🔑 Kelola API Keys</button>
+        <button class="dash-tab" data-tab="catalog">📖 Katalog API & Live Tester</button>
+        <button class="dash-tab" data-tab="pricing">💳 Paket & Upgrade</button>
+      </div>
+
+      <!-- TAB 1: OVERVIEW & ANALYTICS -->
+      <div id="tab-content-overview" class="dash-tab-content active">
+        <!-- Stats Grid -->
+        <section class="stats-grid">
+          <div class="stat-card glass">
+            <div class="stat-icon">📊</div>
+            <div class="stat-info">
+              <span class="stat-label">Penggunaan Bulan Ini</span>
+              <h3 class="stat-value" id="stat-usage-count">0 / 1.000</h3>
+              <div class="progress-bar">
+                <div class="progress-fill" id="usage-progress-fill" style="width: 0%"></div>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div class="stat-card glass">
-          <div class="stat-icon">🔑</div>
-          <div class="stat-info">
-            <span class="stat-label">API Keys Aktif</span>
-            <h3 class="stat-value" id="stat-keys-count">1 Key</h3>
-            <span class="stat-sub text-success">Status: Normal</span>
+          <div class="stat-card glass">
+            <div class="stat-icon">🔑</div>
+            <div class="stat-info">
+              <span class="stat-label">API Keys Aktif</span>
+              <h3 class="stat-value" id="stat-keys-count">1 Key</h3>
+              <span class="stat-sub text-success">Status: Normal</span>
+            </div>
           </div>
-        </div>
 
-        <div class="stat-card glass">
-          <div class="stat-icon">⚡</div>
-          <div class="stat-info">
-            <span class="stat-label">Rate Limit</span>
-            <h3 class="stat-value" id="stat-rate-limit">10 req/menit</h3>
-            <span class="stat-sub">Sesuai Plan Tier</span>
+          <div class="stat-card glass">
+            <div class="stat-icon">⚡</div>
+            <div class="stat-info">
+              <span class="stat-label">Rate Limit</span>
+              <h3 class="stat-value" id="stat-rate-limit">10 req/menit</h3>
+              <span class="stat-sub">Sesuai Plan Tier</span>
+            </div>
           </div>
-        </div>
 
-        <div class="stat-card glass">
-          <div class="stat-icon">🛡️</div>
-          <div class="stat-info">
-            <span class="stat-label">Status Gateway</span>
-            <h3 class="stat-value text-success">100% Operational</h3>
-            <span class="stat-sub">Redis Cache: Active</span>
+          <div class="stat-card glass">
+            <div class="stat-icon">🛡️</div>
+            <div class="stat-info">
+              <span class="stat-label">Status Gateway</span>
+              <h3 class="stat-value text-success">100% Operational</h3>
+              <span class="stat-sub">Redis Cache: Active</span>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <!-- Analytics Charts Section -->
-      <section class="section-card glass mt-6">
-        <div class="section-header">
-          <h3>📈 Real-Time Usage & Latency Analytics</h3>
-          <span class="badge">7 Hari Terakhir</span>
-        </div>
-        <div style="position: relative; height: 260px; width: 100%;">
-          <canvas id="usageChart"></canvas>
-        </div>
-      </section>
-
-      <!-- API Keys Section -->
-      <section class="section-card glass mt-6">
-        <div class="section-header">
-          <h3>🔑 Kelola API Keys</h3>
-          <button class="btn btn-primary glow-btn" id="btn-create-key">+ Buat Key Baru</button>
-        </div>
-
-        <div class="table-responsive">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Nama Key</th>
-                <th>API Key Prefix</th>
-                <th>Status</th>
-                <th>Terakhir Digunakan</th>
-                <th>Dibuat Pada</th>
-                <th>Aksi</th>
-              </tr>
-            </thead>
-            <tbody id="api-keys-table-body">
-              <tr>
-                <td colspan="6" class="text-center py-4">Memuat API Keys...</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- Services & Code Generator Playground (Dashboard View) -->
-      <section id="dash-api-catalog" class="section-card glass mt-6">
-        <div class="section-header">
-          <div>
-            <h3>📖 Layanan Endpoint API & Panduan Integrasi Kode</h3>
-            <p class="text-muted">Pilih service di bawah untuk melihat contoh pemanggilan kode (cURL, JavaScript SDK, Python) dengan API Key kamu:</p>
+        <!-- Analytics Charts Section -->
+        <section class="section-card glass mt-6">
+          <div class="section-header">
+            <h3>📈 Real-Time Usage & Latency Analytics</h3>
+            <span class="badge">7 Hari Terakhir</span>
           </div>
-          <a href="/api-docs" target="_blank" class="btn btn-outline btn-sm">📖 Buka Full OpenAPI Specs</a>
-        </div>
+          <div style="position: relative; height: 260px; width: 100%;">
+            <canvas id="usageChart"></canvas>
+          </div>
+        </section>
+      </div>
 
-        <div class="catalog-container mt-4">
+      <!-- TAB 2: API KEYS MANAGEMENT -->
+      <div id="tab-content-keys" class="dash-tab-content hidden">
+        <section class="section-card glass">
+          <div class="section-header">
+            <h3>🔑 Kelola API Keys</h3>
+            <button class="btn btn-primary glow-btn" id="btn-create-key">+ Buat Key Baru</button>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Nama Key</th>
+                  <th>API Key Prefix</th>
+                  <th>Status</th>
+                  <th>Terakhir Digunakan</th>
+                  <th>Dibuat Pada</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="api-keys-table-body">
+                <tr>
+                  <td colspan="6" class="text-center py-4">Memuat API Keys...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- TAB 3: API CATALOG & LIVE TESTER -->
+      <div id="tab-content-catalog" class="dash-tab-content hidden">
+        <section id="dash-api-catalog" class="section-card glass">
+          <div class="section-header">
+            <div>
+              <h3>📖 Layanan Endpoint API & Panduan Integrasi Kode</h3>
+              <p class="text-muted">Pilih service di bawah untuk melihat contoh pemanggilan kode (cURL, JavaScript SDK, Python) dengan API Key kamu:</p>
+            </div>
+            <a href="/api-docs" target="_blank" class="btn btn-outline btn-sm">📖 Buka Full OpenAPI Specs</a>
+          </div>
+
+          <div class="catalog-container mt-4">
+            <div class="service-selector-tabs">
+              <button class="svc-tab active" data-svc="weather">⛅ Weather BMKG</button>
+              <button class="svc-tab" data-svc="earthquake">🌋 Gempa BMKG</button>
+              <button class="svc-tab" data-svc="prayer">🕌 Jadwal Sholat</button>
+              <button class="svc-tab" data-svc="anime">🎌 Anime MAL</button>
+              <button class="svc-tab" data-svc="movie">🎬 Film TMDB</button>
+              <button class="svc-tab" data-svc="currency">💵 Kurs Exchange</button>
+            </div>
+
+            <div class="code-guide-box mt-4">
+              <div class="lang-tabs">
+                <button class="lang-tab active" data-lang="curl">cURL</button>
+                <button class="lang-tab" data-lang="js">JavaScript (SDK)</button>
+                <button class="lang-tab" data-lang="python">Python</button>
+                <button class="btn btn-secondary btn-sm" id="btn-copy-code" style="margin-left: auto;">📋 Copy Code</button>
+              </div>
+              <pre class="code-snippet-body"><code class="code-snippet-target">// Pilih service & bahasa di atas...</code></pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- Direct API Live Tester Terminal -->
+        <section class="section-card glass mt-6">
+          <h3>⚡ Direct Service Tester (Uji Coba Endpoint Live)</h3>
+          <p class="text-muted mb-4">Uji coba langsung pemanggilan endpoint API dengan API Key kamu:</p>
+          
           <div class="service-selector-tabs">
-            <button class="svc-tab active" data-svc="weather">⛅ Weather BMKG</button>
-            <button class="svc-tab" data-svc="earthquake">🌋 Gempa BMKG</button>
-            <button class="svc-tab" data-svc="prayer">🕌 Jadwal Sholat</button>
-            <button class="svc-tab" data-svc="anime">🎌 Anime MAL</button>
-            <button class="svc-tab" data-svc="movie">🎬 Film TMDB</button>
-            <button class="svc-tab" data-svc="currency">💵 Kurs Exchange</button>
+            <button class="test-btn btn btn-secondary btn-sm" data-endpoint="/api/v1/weather/forecast">⛅ BMKG Weather</button>
+            <button class="test-btn btn btn-secondary btn-sm" data-endpoint="/api/v1/earthquake/latest">🌋 BMKG Gempa</button>
+            <button class="test-btn btn btn-secondary btn-sm" data-endpoint="/api/v1/prayer/times">🕌 Jadwal Sholat</button>
+            <button class="test-btn btn btn-secondary btn-sm" data-endpoint="/api/v1/anime/top">🎌 Top Anime</button>
+            <button class="test-btn btn btn-secondary btn-sm" data-endpoint="/api/v1/movies/popular">🎬 Popular Movies</button>
+            <button class="test-btn btn btn-secondary btn-sm" data-endpoint="/api/v1/currency/rates">💵 Kurs IDR</button>
           </div>
 
-          <div class="code-guide-box mt-4">
-            <div class="lang-tabs">
-              <button class="lang-tab active" data-lang="curl">cURL</button>
-              <button class="lang-tab" data-lang="js">JavaScript (SDK)</button>
-              <button class="lang-tab" data-lang="python">Python</button>
-              <button class="btn btn-secondary btn-sm" id="btn-copy-code" style="margin-left: auto;">📋 Copy Code</button>
+          <div class="console-box mt-4" style="background: #05060a; border-radius: 8px; border: 1px solid var(--border-color); overflow: hidden;">
+            <div class="console-header" style="background: #090b12; padding: 0.5rem 1rem; display: flex; align-items: center; justify-content: space-between;">
+              <div style="display: flex; gap: 6px; align-items: center;">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+                <span class="console-title" style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); margin-left: 0.5rem;">JSON Response Terminal</span>
+              </div>
+              <span class="latency-badge text-success" id="dash-test-latency-badge" style="font-family: var(--font-mono); font-size: 0.75rem;">Status: Ready</span>
             </div>
-            <pre class="code-snippet-body"><code class="code-snippet-target">// Pilih service & bahasa di atas...</code></pre>
+            <pre class="console-body" id="dash-console-output" style="padding: 1rem; font-family: var(--font-mono); font-size: 0.8rem; color: #34d399; max-height: 240px; overflow-y: auto;">// Klik salah satu tombol di atas untuk menguji respon API secara live...</pre>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
-      <!-- Direct API Live Tester Terminal -->
-      <section class="section-card glass mt-6 mb-6">
-        <h3>⚡ Direct Service Tester (Uji Coba Endpoint Live)</h3>
-        <p class="text-muted mb-4">Uji coba langsung pemanggilan endpoint API dengan API Key kamu:</p>
-        
-        <div class="service-selector-tabs">
-          <button class="test-btn btn btn-secondary btn-sm" data-endpoint="/api/v1/weather/forecast">⛅ BMKG Weather</button>
-          <button class="test-btn btn btn-secondary btn-sm" data-endpoint="/api/v1/earthquake/latest">🌋 BMKG Gempa</button>
-          <button class="test-btn btn btn-secondary btn-sm" data-endpoint="/api/v1/prayer/times">🕌 Jadwal Sholat</button>
-          <button class="test-btn btn btn-secondary btn-sm" data-endpoint="/api/v1/anime/top">🎌 Top Anime</button>
-          <button class="test-btn btn btn-secondary btn-sm" data-endpoint="/api/v1/movies/popular">🎬 Popular Movies</button>
-          <button class="test-btn btn btn-secondary btn-sm" data-endpoint="/api/v1/currency/rates">💵 Kurs IDR</button>
-        </div>
+      <!-- TAB 4: PRICING & UPGRADE -->
+      <div id="tab-content-pricing" class="dash-tab-content hidden">
+        <section class="pricing-section full-bleed-card">
+          <div class="text-center mb-6">
+            <h2>Pilihan Paket Langganan</h2>
+            <p class="text-muted">Upgrade kapan saja sesuai kebutuhan request aplikasi kamu.</p>
+          </div>
 
-        <div class="console-box mt-4" style="background: #05060a; border-radius: 8px; border: 1px solid var(--border-color); overflow: hidden;">
-          <div class="console-header" style="background: #090b12; padding: 0.5rem 1rem; display: flex; align-items: center; justify-content: space-between;">
-            <div style="display: flex; gap: 6px; align-items: center;">
-              <span class="dot red"></span>
-              <span class="dot yellow"></span>
+          <div class="pricing-grid">
+            <div class="pricing-card glass">
+              <h3>Free</h3>
+              <div class="price">Rp 0<span>/bulan</span></div>
+              <ul class="pricing-features">
+                <li>✓ 1.000 Request / bulan</li>
+                <li>✓ Rate limit 10 req / menit</li>
+                <li>✓ Akses BMKG & Jadwal Sholat</li>
+                <li>✓ Community Support</li>
+              </ul>
+              <button class="btn btn-outline w-100 current-plan-btn" disabled>Plan Saat Ini</button>
+            </div>
+
+            <div class="pricing-card glass featured">
+              <div class="popular-badge">Paling Populer</div>
+              <h3>Starter</h3>
+              <div class="price">Rp 49.000<span>/bulan</span></div>
+              <ul class="pricing-features">
+                <li>✓ 50.000 Request / bulan</li>
+                <li>✓ Rate limit 60 req / menit</li>
+                <li>✓ Akses SEMUA 6 Service API</li>
+                <li>✓ Sub-10ms Redis Caching</li>
+                <li>✓ Email Support</li>
+              </ul>
+              <button class="btn btn-primary w-100 glow-btn">Upgrade ke Starter</button>
+            </div>
+
+            <div class="pricing-card glass">
+              <h3>Pro</h3>
+              <div class="price">Rp 149.000<span>/bulan</span></div>
+              <ul class="pricing-features">
+                <li>✓ 500.000 Request / bulan</li>
+                <li>✓ Rate limit 300 req / menit</li>
+                <li>✓ Akses SEMUA Service API</li>
+                <li>✓ Real-Time Webhook Alert Gempa</li>
+                <li>✓ Priority Support 24/7</li>
+              </ul>
+              <button class="btn btn-outline w-100">Upgrade ke Pro</button>
+            </div>
+          </div>
+        </section>
+      </div>
               <span class="dot green"></span>
               <span class="console-title" style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted); margin-left: 0.5rem;">JSON Response Terminal</span>
             </div>

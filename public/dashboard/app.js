@@ -512,5 +512,22 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // Dashboard Sub-Navigation Tab Switcher
+  document.querySelectorAll('.dash-tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.dash-tab').forEach((t) => t.classList.remove('active'));
+      tab.classList.add('active');
+
+      const targetTab = tab.dataset.tab;
+      document.querySelectorAll('.dash-tab-content').forEach((content) => {
+        if (content.id === `tab-content-${targetTab}`) {
+          content.classList.remove('hidden');
+        } else {
+          content.classList.add('hidden');
+        }
+      });
+    });
+  });
+
   updateCodeSnippetDisplay();
 });
