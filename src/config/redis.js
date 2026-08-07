@@ -6,11 +6,16 @@ const redis = new Redis({
   port: config.redis.port,
   password: config.redis.password,
   lazyConnect: true,
+  enableOfflineQueue: false,
+  connectTimeout: 5000,
+  maxRetriesPerRequest: 1,
   retryStrategy(times) {
-    const delay = Math.min(times * 100, 3000);
-    return delay;
+    if (times > 3) {
+      console.warn('⚠️ Redis max retry limit reached. Continuing without cache.');
+      return null;
+    }
+    return 500;
   },
-  maxRetriesPerRequest: 3,
 });
 
 redis.on('connect', () => {
