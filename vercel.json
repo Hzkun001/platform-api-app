@@ -1,5 +1,5 @@
 {
-  "buildCommand": "prisma generate",
+  "buildCommand": "prisma generate && prisma db push && node prisma/seed.js",
   "rewrites": [
     {
       "source": "/(.*)",
