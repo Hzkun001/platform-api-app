@@ -81,7 +81,7 @@ class BillingService {
       // Clear monthly usage counter in Redis to give full new plan quota immediately
       const currentMonth = new Date().toISOString().substring(0, 7);
       const counterKey = `usage:${transaction.userId}:${currentMonth}`;
-      await redis.del(counterKey);
+      await redis.safeCall('del', counterKey);
 
       logger.info(`🎉 User '${transaction.user.email}' upgraded to plan '${transaction.plan.name}'!`);
     } else if (['EXPIRED', 'expire'].includes(status)) {

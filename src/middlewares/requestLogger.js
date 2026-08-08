@@ -1,9 +1,10 @@
-const { v4: uuidv4 } = require('uuid');
+const crypto = require('crypto');
 const logger = require('../utils/logger');
 
 function requestLogger(req, res, next) {
   res.locals.startTime = Date.now();
-  res.locals.requestId = `req_${uuidv4().replace(/-/g, '').substring(0, 12)}`;
+  const uuid = crypto.randomUUID ? crypto.randomUUID().replace(/-/g, '') : crypto.randomBytes(16).toString('hex');
+  res.locals.requestId = `req_${uuid.substring(0, 12)}`;
 
   res.set('X-Request-Id', res.locals.requestId);
 

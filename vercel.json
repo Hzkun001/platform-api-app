@@ -1,5 +1,11 @@
 {
-  "buildCommand": "prisma generate && prisma db push && node prisma/seed.js",
+  "version": 2,
+  "buildCommand": "prisma generate",
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "public/**"
+    }
+  },
   "rewrites": [
     {
       "source": "/(.*)",
@@ -7,3 +13,4 @@
     }
   ]
 }
+

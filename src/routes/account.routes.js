@@ -35,7 +35,7 @@ router.get('/usage', async (req, res, next) => {
     const currentMonth = new Date().toISOString().substring(0, 7);
     const counterKey = `usage:${req.user.id}:${currentMonth}`;
 
-    const usageCountStr = await redis.get(counterKey);
+    const usageCountStr = await redis.safeCall('get', counterKey);
     const currentUsage = usageCountStr ? parseInt(usageCountStr, 10) : 0;
 
     const recentLogs = await prisma.usageLog.findMany({

@@ -31,13 +31,29 @@ app.use(requestLogger);
 // Serve Static Frontend Dashboard
 app.use(express.static(path.join(__dirname, '../public/dashboard')));
 
-app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, '../public/dashboard/index.html'));
-});
+const serveDashboard = (req, res) => {
+  const indexPath = path.join(__dirname, '../public/dashboard/index.html');
+  res.sendFile(indexPath, (err) => {
+    if (err && !res.headersSent) {
+      return successResponse(
+        res,
+        {
+          appName: config.appName,
+          status: 'UP',
+          endpoints: {
+            health: '/health',
+            docs: '/api-docs',
+            api: '/api/v1',
+          },
+        },
+        'Platform API Gateway Service is running'
+      );
+    }
+  });
+};
 
-app.get('/dashboard', (req, res) => {
-  res.sendFile(path.join(__dirname, '../public/dashboard/index.html'));
-});
+app.get('/', serveDashboard);
+app.get('/dashboard', serveDashboard);
 
 // Swagger API Documentation
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));

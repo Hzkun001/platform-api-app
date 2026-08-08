@@ -43,7 +43,7 @@ class MonitorService {
 
     // Cache status result in Redis for 60 seconds
     try {
-      await redis.set('health:sources_status', JSON.stringify(results), 'EX', 60);
+      await redis.safeCall('set', 'health:sources_status', JSON.stringify(results), 'EX', 60);
     } catch (e) {
       logger.warn(`Failed to store health status in Redis: ${e.message}`);
     }
@@ -53,7 +53,7 @@ class MonitorService {
 
   async getCachedStatus() {
     try {
-      const cached = await redis.get('health:sources_status');
+      const cached = await redis.safeCall('get', 'health:sources_status');
       if (cached) return JSON.parse(cached);
     } catch (e) {
       logger.warn(`Failed to get cached health status: ${e.message}`);

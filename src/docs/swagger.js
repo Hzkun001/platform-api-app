@@ -1,3 +1,4 @@
+const path = require('path');
 const swaggerJsdoc = require('swagger-jsdoc');
 const config = require('../config');
 
@@ -48,7 +49,7 @@ Dokumentasi API Gateway & Marketplace Agregasi API Indonesia & Internasional.
       },
     },
   },
-  apis: ['./src/routes/*.js'],
+  apis: [path.join(__dirname, '../routes/*.js')],
 };
 
 const swaggerSpec = swaggerJsdoc(options);
